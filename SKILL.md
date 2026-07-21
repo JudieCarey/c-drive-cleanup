@@ -6,8 +6,8 @@ description: >-
   Windows systems. Supports three user profiles: regular users, frontend developers,
   and backend developers. Scans for safe-to-remove items including temp files, browser
   caches, package manager caches, IDE caches, application caches, and system component
-  stores. Triggers on phrases like "clean C drive", "free disk space", "C盘清理",
-  "清理磁盘", "释放空间", "磁盘空间不足".
+  stores. Triggers on phrases like "clean C drive", "free disk space", "C 盘清理",
+  "清理磁盘", "释放空间", "磁盘空间不足", "C盘空间不足", and "清理缓存".
 ---
 
 # C Drive Cleanup

@@ -1,0 +1,36 @@
+# .cursorrules - C Drive Cleanup
+
+## Windows C Drive Cleanup
+
+When asked to clean C drive, free disk space, or optimize Windows storage:
+
+### Standalone Script (Primary Method)
+```bash
+bash ~/.codebuddy/skills/c-drive-cleanup/scripts/c-drive-cleanup.sh --scan   # scan
+bash ~/.codebuddy/skills/c-drive-cleanup/scripts/c-drive-cleanup.sh --all    # clean all safe items
+bash ~/.codebuddy/skills/c-drive-cleanup/scripts/c-drive-cleanup.sh --temp   # temp files only
+bash ~/.codebuddy/skills/c-drive-cleanup/scripts/c-drive-cleanup.sh --cache  # browser/app caches
+bash ~/.codebuddy/skills/c-drive-cleanup/scripts/c-drive-cleanup.sh --dev    # dev tool caches
+```
+
+### Workflow
+1. Run `--scan` first to identify cleanable items
+2. Present results to user, ask which categories to clean
+3. Execute appropriate option
+4. Report disk space before/after
+
+### Safety Rules
+- SAFE: temp files, caches, logs, build artifacts (auto-clean)
+- CAUTION: hibernation file (`powercfg /h off`), DISM cleanup (explain and ask first)
+- NEVER: delete user documents, databases, system files
+
+### User Type Auto-Detection
+- Frontend: npm/yarn/pnpm + VS Code
+- Backend: Maven/Gradle/Docker/JetBrains/.NET/Python/Go/Rust
+- Full-stack: both frontend and backend tools
+- Regular: no dev tools detected
+
+### Reference Docs
+- `references/common-cleanup.md` - all users
+- `references/frontend-cleanup.md` - npm/pnpm/VS Code caches
+- `references/backend-cleanup.md` - Maven/Gradle/Docker/JetBrains caches
